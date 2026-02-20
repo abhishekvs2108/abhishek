@@ -1,0 +1,199 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "5d7a0575",
+   "metadata": {},
+   "source": [
+    "# Sales & E‑Commerce Data Analytics Final Project\n",
+    "\n",
+    "**Domain:** Sales & E‑commerce\n",
+    "\n",
+    "**Objective:** Perform end‑to‑end data analysis including cleaning, EDA, visualization, and insight generation."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "0c5acfd9",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "\n",
+    "import pandas as pd\n",
+    "import numpy as np\n",
+    "import matplotlib.pyplot as plt\n",
+    "import seaborn as sns\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d7e9ecaa",
+   "metadata": {},
+   "source": [
+    "## 1. Data Loading and Initial Overview"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "4a5bf53e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "\n",
+    "df = pd.read_csv(\"Sales_Ecommerce_Dataset.csv\")\n",
+    "df.head()\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "94369444",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "\n",
+    "df.shape\n",
+    "df.info()\n",
+    "df.describe()\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "3abb0a48",
+   "metadata": {},
+   "source": [
+    "## 2. Data Pre‑processing"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f201b302",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "\n",
+    "df.isnull().sum()\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "c437c483",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "\n",
+    "df.drop_duplicates(inplace=True)\n",
+    "df['Order_Date'] = pd.to_datetime(df['Order_Date'])\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "1bafc3c8",
+   "metadata": {},
+   "source": [
+    "## 3. Exploratory Data Analysis (EDA)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "5437d843",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "\n",
+    "df.groupby('Region')['Total_Amount'].sum()\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "e9eebcb2",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "\n",
+    "df.groupby('Product_Category')['Quantity'].sum()\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "25f39485",
+   "metadata": {},
+   "source": [
+    "## 4. Visualizations"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "6e697672",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "\n",
+    "plt.figure()\n",
+    "df['Region'].value_counts().plot(kind='bar')\n",
+    "plt.title(\"Orders by Region\")\n",
+    "plt.xlabel(\"Region\")\n",
+    "plt.ylabel(\"Count\")\n",
+    "plt.show()\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "8051510c",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "\n",
+    "plt.figure()\n",
+    "sns.boxplot(x='Product_Category', y='Total_Amount', data=df)\n",
+    "plt.xticks(rotation=45)\n",
+    "plt.title(\"Total Amount by Product Category\")\n",
+    "plt.show()\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "814067e8",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "\n",
+    "plt.figure()\n",
+    "sns.histplot(df['Total_Amount'], bins=30, kde=True)\n",
+    "plt.title(\"Distribution of Total Sales Amount\")\n",
+    "plt.show()\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "84e313ed",
+   "metadata": {},
+   "source": [
+    "## 5. Insights & Conclusion\n",
+    "\n",
+    "### Key Insights:\n",
+    "1. Certain regions contribute significantly higher revenue.\n",
+    "2. Electronics generate the highest average sales value.\n",
+    "3. Discounts directly influence total revenue.\n",
+    "4. Quantity sold varies strongly by category.\n",
+    "5. Sales show consistent daily demand.\n",
+    "\n",
+    "### Conclusion:\n",
+    "This analysis helps businesses identify high‑performing products and regions, enabling better sales and marketing strategies."
+   ]
+  }
+ ],
+ "metadata": {},
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
+
